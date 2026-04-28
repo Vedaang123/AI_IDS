@@ -1,0 +1,19 @@
+# BPF Binaries
+*.o
+*_bpfel.go
+*_bpfeb.go
+
+# Go Binaries
+enforcer-ids
+
+# Python
+__pycache__/
+venv/
+.env
+
+# Security (Crucial!)
+*.pem
+*.key
+
+# OS junk
+.DS_Store

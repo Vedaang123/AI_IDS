@@ -1,0 +1,12 @@
+--host_identifier=vjti_node_1
+--tls_hostname=127.0.0.1:8080
+--enroll_secret_path=/etc/osquery/enroll_secret
+--tls_server_certs=/home/vedaang/Desktop/AI_IDS/cert.pem
+--config_plugin=tls
+--config_tls_endpoint=/api/v1/config
+--logger_plugin=tls
+--logger_tls_endpoint=/api/v1/logger
+--enroll_tls_endpoint=/api/v1/enroll
+--disable_audit=false
+--enable_bpf_events=true
+--verbose
