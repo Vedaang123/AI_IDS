@@ -28,20 +28,10 @@ This is the Data Plane and the most critical component.
 
 📁 Repository Structure
 
-A clean, modular structure is essential for an eBPF project to manage the boundary between C code (kernel) and Go code (user-space).
-Plaintext
+/kernel: C source code for the eBPF programs.
 
-.
-├── brain/
-│   ├── server.py           # Flask logic for TLS enrollment and threat analysis
-│   ├── cert.pem            # TLS Certificate for secure sensor communication
-│   └── key.pem             # Private Key for TLS
-├── enforcer/
-│   ├── main.go             # Go daemon that loads BPF code and listens for webhooks
-│   └── killer_bpfel.go     # Auto-generated Go types (created by bpf2go)
-├── kernel/
-│   ├── killer.bpf.c        # The C source code for the eBPF scheduler hook
-│   └── headers/            # Necessary Linux kernel headers for compilation
-├── osquery.flags           # Configuration file defining the TLS endpoints and BPF settings
-├── .gitignore              # Prevents binaries and certs from being committed
-└── README.md               # Project documentation and setup guide
+/brain: Python Flask server for log ingestion and classification.
+
+/enforcer: Go daemon for loading BPF bytecode and managing kernel maps.
+
+osquery.flags: Configuration for the TLS-based sensor enrollment.
